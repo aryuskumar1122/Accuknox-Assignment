@@ -27,7 +27,7 @@ def fetch_books(url):
 
 
 def store_books(conn, books):
-    with conn:  # one transaction: commit on success, roll back on error
+    with conn: 
         conn.execute("""CREATE TABLE IF NOT EXISTS books (
             id INTEGER PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL,
             year INTEGER, UNIQUE (title, author))""")
